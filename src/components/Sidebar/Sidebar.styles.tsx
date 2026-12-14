@@ -55,6 +55,10 @@ export const SidebarList = styled.ul`
   display: flex;
   flex-direction: column;
   gap: 4px;
+
+  & a {
+    text-decoration: none;
+  }
 `;
 
 export const SidebarLink = styled.a<{ $active: boolean }>`
@@ -72,6 +76,7 @@ export const SidebarLink = styled.a<{ $active: boolean }>`
   display: flex;
   align-items: center;
   gap: 8px;
+  text-decoration: none;
 
   &:hover,
   :focus {

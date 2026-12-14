@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Sidebar } from "./components/Sidebar/Sidebar.tsx";
 import { CardsResumo } from "./components/CardsResumo/CardsResumo.tsx";
 import { PageHeader } from "./components/Header/PageHeader.tsx";
+import { Tablist } from "./components/Tablist/Tablist.tsx";
+import { TablistButton } from "./components/TablistButton/TablistButton.tsx";
 
 export type LayoutContext = { period: number };
 
@@ -33,6 +35,12 @@ function App() {
         </PageHeader>
         <main style={{ flex: 1, padding: "24px" }}>
           <CardsResumo income={15600} expense={9000} />
+          <Tablist>
+            <TablistButton title="Relatórios" to="/" />
+            <TablistButton title="Lançamentos" to="/lancamentos" />
+            <TablistButton title="Categorias" to="/categorias" />
+            <TablistButton title="Novo" to="/novo-lancamento" />
+          </Tablist>
           <Outlet />
         </main>
       </div>
