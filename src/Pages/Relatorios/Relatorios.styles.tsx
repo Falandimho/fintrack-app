@@ -2,14 +2,14 @@ import styled from "styled-components";
 
 export const CardContainer = styled.div`
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   grid-template-rows: repeat(1, 1fr);
   gap: calc(var(--spacing) * 4);
 `;
 
 export const CardRelatorios = styled.div`
   background-color: var(--card);
-  grid-column: span 2 / span 2;
+  grid-column: span 1 / span 1;
   border-radius: calc(var(--radius) + 4px);
   border-width: 1px;
   border-style: solid;
