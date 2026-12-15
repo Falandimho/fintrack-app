@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { PiggyBank } from "lucide-react";
-import * as Styled from "./PageHeader.styles.tsx";
+import * as S from "./PageHeader.styles.tsx";
 
 interface PageHeaderProps {
   children?: ReactNode;
@@ -8,18 +8,18 @@ interface PageHeaderProps {
 
 export function PageHeader({ children }: PageHeaderProps) {
   return (
-    <Styled.Header>
-      <Styled.Left>
-        <Styled.IconBox>
+    <S.Header>
+      <S.Left>
+        <S.IconBox>
           <PiggyBank size={20} />
-        </Styled.IconBox>
-        <Styled.Texts>
-          <Styled.Title>Painel Financeiro</Styled.Title>
-          <Styled.Subtitle>Controle suas receitas e despesas</Styled.Subtitle>
-        </Styled.Texts>
-      </Styled.Left>
+        </S.IconBox>
+        <S.Texts>
+          <S.Title>Painel Financeiro</S.Title>
+          <S.Subtitle>Controle suas receitas e despesas</S.Subtitle>
+        </S.Texts>
+      </S.Left>
 
-      {children && <Styled.Actions>{children}</Styled.Actions>}
-    </Styled.Header>
+      {children && <S.Actions>{children}</S.Actions>}
+    </S.Header>
   );
 }

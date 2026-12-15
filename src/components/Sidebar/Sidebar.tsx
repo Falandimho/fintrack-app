@@ -1,5 +1,5 @@
 import { NavLink } from "react-router";
-import * as Styled from "./Sidebar.styles.tsx";
+import * as S from "./Sidebar.styles.tsx";
 import {
   ChartColumn,
   ListChecks,
@@ -35,18 +35,18 @@ export function Sidebar() {
 
   return (
     <>
-      <Styled.Sidebar>
-        <Styled.SidebarHeader>
+      <S.Sidebar>
+        <S.SidebarHeader>
           <PiggyBank />
-          <Styled.SidebarTitle>
+          <S.SidebarTitle>
             <h4>Finanças</h4>
             <p>Painel Pessoal</p>
-          </Styled.SidebarTitle>
-        </Styled.SidebarHeader>
+          </S.SidebarTitle>
+        </S.SidebarHeader>
 
-        <Styled.SidebarItemContainer>
-          <Styled.Nav>Navegação</Styled.Nav>
-          <Styled.SidebarList>
+        <S.SidebarItemContainer>
+          <S.Nav>Navegação</S.Nav>
+          <S.SidebarList>
             {items.map((item) => {
               const Icon = item.icon;
 
@@ -54,22 +54,22 @@ export function Sidebar() {
                 <li key={item.path}>
                   <NavLink to={item.path} end={item.path === "/"}>
                   {({isActive}) => (
-                    <Styled.SidebarLink as="span" $active={isActive}>
+                    <S.SidebarLink as="span" $active={isActive}>
                       <Icon size={16} />
                       {item.label}
-                    </Styled.SidebarLink>
+                    </S.SidebarLink>
                   )}
                   </NavLink>
                 </li>
               );
             })}
-          </Styled.SidebarList>
-        </Styled.SidebarItemContainer>
-        <Styled.ProfileContainer>
+          </S.SidebarList>
+        </S.SidebarItemContainer>
+        <S.ProfileContainer>
           <UserCog />
           <p>Anthony</p>
-        </Styled.ProfileContainer>
-      </Styled.Sidebar>
+        </S.ProfileContainer>
+      </S.Sidebar>
     </>
   );
 }

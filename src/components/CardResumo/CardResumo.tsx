@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import * as Styled from "./CardResumo.styles.tsx";
+import * as S from "./CardResumo.styles.tsx";
 import type { CardVariant } from "./CardResumo.styles.tsx";
 
 interface CardResumoProps {
@@ -19,15 +19,15 @@ export function CardResumo({
   variant,
 }: CardResumoProps) {
   return (
-    <Styled.Card>
-      <Styled.Info>
-        <Styled.Title>{title}</Styled.Title>
-        <Styled.Value>{formatBRL(value)}</Styled.Value>
-      </Styled.Info>
+    <S.Card>
+      <S.Info>
+        <S.Title>{title}</S.Title>
+        <S.Value>{formatBRL(value)}</S.Value>
+      </S.Info>
 
-      <Styled.IconBox $variant={variant}>
+      <S.IconBox $variant={variant}>
         <Icon size={20} />
-      </Styled.IconBox>
-    </Styled.Card>
+      </S.IconBox>
+    </S.Card>
   );
 }

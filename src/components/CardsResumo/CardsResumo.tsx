@@ -1,6 +1,6 @@
 import { TrendingUp, TrendingDown, Wallet } from "lucide-react";
 import { CardResumo } from "../CardResumo/CardResumo.tsx";
-import * as Styled from "./CardsResumo.styles.tsx";
+import * as S from "./CardsResumo.styles.tsx";
 
 interface CardsResumoProps {
   income: number;
@@ -15,10 +15,10 @@ export function CardsResumo({ income, expense }: CardsResumoProps) {
   ] as const;
 
   return (
-    <Styled.Grid>
+    <S.Grid>
       {cards.map((card) => (
         <CardResumo key={card.title} {...card} />
       ))}
-    </Styled.Grid>
+    </S.Grid>
   );
 }

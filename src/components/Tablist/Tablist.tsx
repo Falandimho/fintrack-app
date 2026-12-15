@@ -1,4 +1,4 @@
-import * as Styled from "./Tablist.styles"
+import * as S from "./Tablist.styles"
 
 interface TablistProps {
     children: React.ReactNode;
@@ -6,6 +6,6 @@ interface TablistProps {
 
 export function Tablist ({ children }: TablistProps) {
     return (
-        <Styled.Tablist>{children}</Styled.Tablist>
+        <S.Tablist>{children}</S.Tablist>
     );
 }
