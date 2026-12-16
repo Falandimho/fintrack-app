@@ -10,7 +10,7 @@ export default defineConfig({
   ],
   server: {
     watch: {
-      usePolling: true,
+      usePolling: process.env.VITE_USE_POLLING === 'true',
     },
   },
 })
