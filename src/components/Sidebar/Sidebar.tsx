@@ -1,4 +1,3 @@
-import { NavLink } from "react-router";
 import * as S from "./Sidebar.styles.tsx";
 import {
   ChartColumn,
@@ -52,14 +51,10 @@ export function Sidebar() {
 
               return (
                 <li key={item.path}>
-                  <NavLink to={item.path} end={item.path === "/"}>
-                  {({isActive}) => (
-                    <S.SidebarLink as="span" $active={isActive}>
-                      <Icon size={16} />
-                      {item.label}
-                    </S.SidebarLink>
-                  )}
-                  </NavLink>
+                  <S.SidebarLink to={item.path} end={item.path === "/"}>
+                    <Icon size={16} />
+                    {item.label}
+                  </S.SidebarLink>
                 </li>
               );
             })}

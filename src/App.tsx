@@ -41,7 +41,7 @@ function App() {
             <TablistButton title="Categorias" to="/categorias" />
             <TablistButton title="Novo" to="/novo-lancamento" />
           </Tablist>
-          <Outlet />
+          <Outlet context={{ period } satisfies LayoutContext} />
         </main>
       </div>
     </div>

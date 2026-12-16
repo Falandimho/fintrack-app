@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { NavLink } from "react-router";
 
 export const Sidebar = styled.div`
   background-color: var(--sidebar);
@@ -55,21 +56,14 @@ export const SidebarList = styled.ul`
   display: flex;
   flex-direction: column;
   gap: 4px;
-
-  & a {
-    text-decoration: none;
-  }
 `;
 
-export const SidebarLink = styled.a<{ $active: boolean }>`
-  background-color: ${({ $active }) =>
-    $active ? "var(--sidebar-accent)" : "var(--sidebar)"};
+export const SidebarLink = styled(NavLink)`
+  background-color: var(--sidebar);
   color: var(--sidebar-foreground);
-  border: none;
   border-radius: calc(var(--radius) - 2px);
   font-size: 0.875em;
-  font-weight: ${({ $active }) =>
-    $active ? "var(--font-weight-medium)" : "var(--font-weight-semi-bold)"};
+  font-weight: var(--font-weight-normal);
   line-height: 1.15;
   padding: 8px;
   text-align: left;
@@ -78,10 +72,18 @@ export const SidebarLink = styled.a<{ $active: boolean }>`
   gap: 8px;
   text-decoration: none;
 
-  &:hover,
-  :focus {
+  &.active {
     background-color: var(--sidebar-accent);
-    border: none;
+    font-weight: var(--font-weight-medium);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--sidebar-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ring);
   }
 `;
 
@@ -99,6 +101,6 @@ export const ProfileContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-weight: var(--font-semi-bold);
+  font-weight: var(--font-weight-semibold);
   font-size: var(--text-sm);
 `;

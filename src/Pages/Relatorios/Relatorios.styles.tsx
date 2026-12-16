@@ -17,7 +17,7 @@ export const CardRelatorios = styled.div`
 
 export const CardTitle = styled.div`
   color: var(--foreground);
-  font-size: var(--text);
+  font-size: var(--text-base);
   font-weight: var(--font-weight-semibold);
   padding: calc(var(--spacing) * 6);
 `;
