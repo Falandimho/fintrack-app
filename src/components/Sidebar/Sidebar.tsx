@@ -1,37 +1,8 @@
 import * as S from "./Sidebar.styles.tsx";
-import {
-  ChartColumn,
-  ListChecks,
-  Tags,
-  CirclePlus,
-  PiggyBank,
-  UserCog,
-} from "lucide-react";
+import { PiggyBank, UserCog } from "lucide-react";
+import { PAGES } from "../../pages.ts";
 
 export function Sidebar() {
-  const items = [
-    {
-      label: "Relatórios",
-      icon: ChartColumn,
-      path: "/",
-    },
-    {
-      label: "Lançamentos",
-      icon: ListChecks,
-      path: "/lancamentos",
-    },
-    {
-      label: "Categorias",
-      icon: Tags,
-      path: "/categorias",
-    },
-    {
-      label: "Novo Lançamentos",
-      icon: CirclePlus,
-      path: "/novo-lancamento",
-    },
-  ];
-
   return (
     <>
       <S.Sidebar>
@@ -46,7 +17,7 @@ export function Sidebar() {
         <S.SidebarItemContainer>
           <S.Nav>Navegação</S.Nav>
           <S.SidebarList>
-            {items.map((item) => {
+            {PAGES.map((item) => {
               const Icon = item.icon;
 
               return (

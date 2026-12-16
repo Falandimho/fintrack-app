@@ -1,4 +1,5 @@
-import { Outlet, useLocation } from "react-router";
+import { matchPath, Outlet, useLocation } from "react-router";
+import { PAGES } from "./pages.ts";
 import "./App.css";
 import { useState } from "react";
 import { Sidebar } from "./components/Sidebar/Sidebar.tsx";
@@ -9,13 +10,12 @@ import { TablistButton } from "./components/TablistButton/TablistButton.tsx";
 
 export type LayoutContext = { period: number };
 
-// páginas em que o filtro de tempo aparece
-const PAGES_WITH_FILTER = ["/", "/lancamentos"];
-
 function App() {
   const [period, setPeriod] = useState(30);
   const { pathname } = useLocation();
-  const showFilter = PAGES_WITH_FILTER.includes(pathname);
+  const showFilter = PAGES.some(
+    (page) => page.hasFilter && matchPath(page.path, pathname),
+  );
 
   return (
     <div style={{ display: "flex", minHeight: "100vh" }}>
@@ -36,10 +36,9 @@ function App() {
         <main style={{ flex: 1, padding: "24px" }}>
           <CardsResumo income={15600} expense={9000} />
           <Tablist>
-            <TablistButton title="Relatórios" to="/" />
-            <TablistButton title="Lançamentos" to="/lancamentos" />
-            <TablistButton title="Categorias" to="/categorias" />
-            <TablistButton title="Novo" to="/novo-lancamento" />
+            {PAGES.map((page) => (
+              <TablistButton key={page.path} title={page.tabLabel} to={page.path} />
+            ))}
           </Tablist>
           <Outlet context={{ period } satisfies LayoutContext} />
         </main>
