@@ -6,8 +6,8 @@ export const Header = styled.header`
   justify-content: space-between;
   gap: 16px;
   padding: 20px 24px;
-  border-bottom: 1px solid #1e293b;
-  background: #0f172a;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
 `;
 
 export const Left = styled.div`
@@ -22,8 +22,8 @@ export const IconBox = styled.div`
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: #1e293b;
-  color: #ffffff;
+  background: var(--secondary);
+  color: var(--foreground);
 `;
 
 export const Texts = styled.div`
@@ -36,13 +36,13 @@ export const Title = styled.h1`
   margin: 0;
   font-size: 20px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--foreground);
 `;
 
 export const Subtitle = styled.p`
   margin: 0;
   font-size: 13px;
-  color: #94a3b8;
+  color: var(--muted-foreground);
 `;
 
 export const Actions = styled.div`

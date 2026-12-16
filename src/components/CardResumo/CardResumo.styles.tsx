@@ -9,8 +9,8 @@ export const Card = styled.div`
   gap: 16px;
   padding: 24px;
   border-radius: 16px;
-  border: 1px solid #1e293b;
-  background: #0f172a;
+  border: 1px solid var(--border);
+  background: var(--card);
 `;
 
 export const Info = styled.div`
@@ -21,13 +21,13 @@ export const Info = styled.div`
 
 export const Title = styled.span`
   font-size: 14px;
-  color: #94a3b8;
+  color: var(--muted-foreground);
 `;
 
 export const Value = styled.strong`
   font-size: var(--text-2xl);
   font-weight: var(--font-weight-bold);
-  color: #ffffff;
+  color: var(--foreground);
   font-family: var(--font-display);
 `;
 
@@ -43,15 +43,15 @@ export const IconBox = styled.div<{ $variant: CardVariant }>`
 
 const variants = {
   income: css`
-    background: rgba(16, 185, 129, 0.12);
-    color: #10b981;
+    background: color-mix(in oklab, var(--color-emerald-500) 12%, transparent);
+    color: var(--color-emerald-500);
   `,
   expense: css`
-    background: rgba(239, 68, 68, 0.12);
-    color: #ef4444;
+    background: color-mix(in oklab, var(--color-red-500) 12%, transparent);
+    color: var(--color-red-500);
   `,
   balance: css`
-    background: rgba(16, 185, 129, 0.12);
-    color: #10b981;
+    background: color-mix(in oklab, var(--color-emerald-500) 12%, transparent);
+    color: var(--color-emerald-500);
   `,
 };
