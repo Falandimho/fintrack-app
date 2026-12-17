@@ -22,6 +22,7 @@ O repositório reúne as duas partes do projeto:
 - **Visão geral**: cards com saldo, total de receitas e total de despesas do período. Gráficos de receitas e despesas lado a lado, com filtro por **dia, mês ou ano**, e gráfico de despesas por categoria.
 - **Lançamentos**: lista de receitas e despesas com busca, filtro por tipo e exclusão.
 - **Novo lançamento**: formulário para registrar uma receita ou despesa, com validação dos campos.
+- **Simular gasto**: digite um valor e veja como ficaria o saldo depois desse gasto, quanto do saldo ele consome e um aviso de saldo insuficiente quando passa do que você tem. Nada é registrado: é só uma simulação sobre o saldo atual.
 - **Categorias**: 20 categorias padrão (criadas automaticamente ao iniciar o backend) e categorias próprias de cada usuário, separadas por tipo (receita ou despesa).
 - **Minha conta**: dados da conta e troca de senha. Trocar a senha encerra as outras sessões abertas.
 
@@ -63,7 +64,7 @@ Navegador ──► nginx (:3000) ──/api/──► Spring Boot (:8080) ─�
 │       └── seguranca/        # limite de tentativas
 └── fintrack-frontend/
     └── src/
-        ├── Pages/            # Boas-vindas, Início, Lançamentos, Novo lançamento, Categorias, Conta, Login/Cadastro
+        ├── Pages/            # Boas-vindas, Início, Lançamentos, Novo lançamento, Simular gasto, Categorias, Conta, Login/Cadastro
         ├── components/       # componentes da aplicação e ui/ (design system)
         ├── hooks/            # dados e sessão
         └── lib/              # cliente da API, sessão, formatação, agregações dos gráficos
