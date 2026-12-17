@@ -10,6 +10,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface ReceitaRepository extends JpaRepository<Receita, Long> {
+    long countByCategoria_Id(Long categoriaId);
+
     List<Receita> findAllByUsuarioId(Long id);
     List<Receita> findAllByUsuarioIdAndDataReceitaBetween(Long id, LocalDate inicio, LocalDate fim);
 

@@ -23,9 +23,9 @@ public class ReceitaController {
         return ResponseEntity.status(HttpStatus.CREATED).body(receitaService.cadastroReceita(receitaInput));
     }
 
-    @GetMapping("/{emailUsuario}")
-    public ResponseEntity<List<ReceitaOutput>> listarReceita(@PathVariable String emailUsuario){
-        return ResponseEntity.ok().body(receitaService.getReceita(emailUsuario));
+    @GetMapping
+    public ResponseEntity<List<ReceitaOutput>> listarReceita(){
+        return ResponseEntity.ok().body(receitaService.getReceitas());
     }
 
     @PutMapping

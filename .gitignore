@@ -1,0 +1,13 @@
+# Segredos: use .env.example como modelo
+.env
+.env.*
+!.env.example
+
+# Configuração local do Claude Code
+.claude/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

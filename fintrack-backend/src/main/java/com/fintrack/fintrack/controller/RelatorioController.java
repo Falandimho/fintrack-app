@@ -20,41 +20,20 @@ public class RelatorioController {
 
     @GetMapping
     public ResponseEntity<RelatorioCategoria> getRelatorioCategoria(
-            @RequestParam String emailUsuario,
             @RequestParam Long categoriaId,
             @RequestParam CategoriaTipo categoriaTipo,
             @RequestParam LocalDate dataInicio,
             @RequestParam LocalDate dataFim
     ){
-        try {
-            System.out.println("=== DEBUG RELATORIO ===");
-            System.out.println("Email: " + emailUsuario);
-            System.out.println("CategoriaId: " + categoriaId);
-            System.out.println("Tipo: " + categoriaTipo);
-            System.out.println("Data Inicio: " + dataInicio);
-            System.out.println("Data Fim: " + dataFim);
-
-            RelatorioCategoria relatorio = relatorioService.gerarRelatorioPorCategoria(
-                emailUsuario, categoriaId, categoriaTipo, dataInicio, dataFim
-            );
-
-            System.out.println("Relatorio gerado: " + relatorio);
-            System.out.println("======================");
-
-            return ResponseEntity.ok(relatorio);
-        } catch (Exception e) {
-            System.err.println("ERRO ao gerar relatório: " + e.getMessage());
-            e.printStackTrace();
-            throw e;
-        }
+        return ResponseEntity.ok(relatorioService.gerarRelatorioPorCategoria(
+                categoriaId, categoriaTipo, dataInicio, dataFim));
     }
 
     @GetMapping("/saldo/periodo")
     public RelatorioPeriodo buscarSaldoPeriodo(
-            @RequestParam String email,
             @RequestParam LocalDate dataInicio,
             @RequestParam LocalDate dataFim
     ) {
-        return relatorioService.getSaldoPorPeriodo(email, dataInicio, dataFim);
+        return relatorioService.getSaldoPorPeriodo(dataInicio, dataFim);
     }
 }

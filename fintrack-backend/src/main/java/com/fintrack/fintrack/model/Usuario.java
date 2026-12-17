@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.List;
 
 
@@ -22,6 +23,9 @@ public class Usuario {
     private String nome;
     private String email;
     private String senha;
+
+    /** Tokens emitidos antes deste instante deixam de valer (troca de senha encerra as sessões). */
+    private Instant senhaAlteradaEm;
 
     @Column(nullable = false)
     private BigDecimal saldoAtual =  BigDecimal.ZERO;

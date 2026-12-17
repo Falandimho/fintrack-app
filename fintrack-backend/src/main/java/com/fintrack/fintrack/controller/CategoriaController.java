@@ -25,9 +25,9 @@ public class CategoriaController {
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
-    @GetMapping("/{emailUsuario}")
-    public ResponseEntity<List<CategoriaOutput>> listarCategoria(@PathVariable String emailUsuario) {
-        return ResponseEntity.ok().body(categoriaService.listCategorias(emailUsuario));
+    @GetMapping
+    public ResponseEntity<List<CategoriaOutput>> listarCategoria() {
+        return ResponseEntity.ok().body(categoriaService.listCategorias());
     }
 
     @PutMapping

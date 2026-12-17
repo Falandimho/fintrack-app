@@ -1,5 +1,7 @@
 package com.fintrack.fintrack.service;
 
+import com.fintrack.fintrack.auth.UsuarioAtual;
+
 import com.fintrack.fintrack.dto.relatorio.RelatorioCategoria;
 import com.fintrack.fintrack.dto.relatorio.RelatorioPeriodo;
 import com.fintrack.fintrack.model.CategoriaTipo;
@@ -18,31 +20,25 @@ import java.util.Optional;
 
 @Service
 public class RelatorioService {
-    private final UsuarioRepository usuarioRepository;
+    private final UsuarioAtual usuarioAtual;
     private final DespesaRepository despesaRepository;
     private final ReceitaRepository receitaRepository;
 
-    public RelatorioService(UsuarioRepository usuarioRepository,
+    public RelatorioService(UsuarioAtual usuarioAtual,
                             DespesaRepository despesaRepository,
                             ReceitaRepository receitaRepository) {
-        this.usuarioRepository = usuarioRepository;
+        this.usuarioAtual = usuarioAtual;
         this.despesaRepository = despesaRepository;
         this.receitaRepository = receitaRepository;
     }
 
     public RelatorioCategoria gerarRelatorioPorCategoria(
-            String email,
             Long categoriaId,
             CategoriaTipo categoriaTipo,
             LocalDate dataInicio,
             LocalDate dataFim
     ) {
-        Optional<Usuario> usuarioOptional = usuarioRepository.findByEmail(email);
-        if (usuarioOptional.isEmpty()) {
-            throw new RuntimeException("Usuário não encontrado com email: " + email);
-        }
-
-        var usuario = usuarioOptional.get();
+        var usuario = usuarioAtual.get();
 
         RelatorioCategoria relatorio = null;
 
@@ -72,14 +68,10 @@ public class RelatorioService {
         return relatorio;
     }
 
-    public RelatorioPeriodo getSaldoPorPeriodo(String email, LocalDate dataInicio, LocalDate dataFim) {
-        Optional<Usuario> optionalUsuario = usuarioRepository.findByEmail(email);
-        if (optionalUsuario.isEmpty()) {
-            throw new RuntimeException("Usuario nao encontrado");
-        }
-
-        List<Receita> receitas = receitaRepository.findAllByUsuarioIdAndDataReceitaBetween(optionalUsuario.get().getId(), dataInicio, dataFim);
-        List<Despesa> despesas = despesaRepository.findAllByUsuarioIdAndDataDespesaBetween(optionalUsuario.get().getId(), dataInicio, dataFim);
+    public RelatorioPeriodo getSaldoPorPeriodo(LocalDate dataInicio, LocalDate dataFim) {
+        Long usuarioId = usuarioAtual.id();
+        List<Receita> receitas = receitaRepository.findAllByUsuarioIdAndDataReceitaBetween(usuarioId, dataInicio, dataFim);
+        List<Despesa> despesas = despesaRepository.findAllByUsuarioIdAndDataDespesaBetween(usuarioId, dataInicio, dataFim);
 
         BigDecimal valorReceita = BigDecimal.ZERO;
         BigDecimal valorDespesa = BigDecimal.ZERO;

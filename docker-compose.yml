@@ -1,0 +1,47 @@
+name: fintrack
+
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: fintrack
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-fintrack}
+    ports:
+      # 3307 no host para não colidir com um MySQL instalado na máquina
+      - "127.0.0.1:${DB_PORT:-3307}:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      # via TCP: só passa depois que a inicialização do banco termina
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+
+  backend:
+    build: ./fintrack-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/fintrack?allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-fintrack}
+      # chave dos tokens de login (32+ caracteres); vazio = aleatória a cada início
+      JWT_SECRET: ${JWT_SECRET:-}
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build: ./fintrack-frontend
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  db_data:

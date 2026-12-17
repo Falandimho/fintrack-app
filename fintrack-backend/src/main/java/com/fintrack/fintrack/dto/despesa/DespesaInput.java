@@ -7,7 +7,6 @@ public record DespesaInput(
         String titulo,
         String descricao,
         Long categoriaId,
-        Long usuarioId,
         BigDecimal valor,
         LocalDate dataDespesa
 ) {

@@ -10,6 +10,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface DespesaRepository extends JpaRepository<Despesa,Long> {
+    long countByCategoria_Id(Long categoriaId);
+
     List<Despesa> findAllByUsuarioId(Long idUsuario);
 
     @Query("""

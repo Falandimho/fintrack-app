@@ -1,46 +1,69 @@
-import { matchPath, Outlet, useLocation } from "react-router";
-import { PAGES } from "./pages.ts";
-import "./App.css";
 import { useState } from "react";
-import { Sidebar } from "./components/Sidebar/Sidebar.tsx";
-import { CardsResumo } from "./components/CardsResumo/CardsResumo.tsx";
-import { PageHeader } from "./components/Header/PageHeader.tsx";
-import { Tablist } from "./components/Tablist/Tablist.tsx";
-import { TablistButton } from "./components/TablistButton/TablistButton.tsx";
+import { matchPath, Outlet, useLocation, useNavigation } from "react-router";
 
-export type LayoutContext = { period: number };
+import { PAGES } from "@/pages.ts";
+import { useLancamentos, type LancamentosState } from "@/hooks/use-lancamentos.ts";
+import { AppSidebar } from "@/components/AppSidebar/AppSidebar.tsx";
+import { PageHeader } from "@/components/Header/PageHeader.tsx";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select.tsx";
+
+export type LayoutContext = {
+  period: number;
+  /** Fonte única dos lançamentos: visão geral, listagem e formulário leem daqui. */
+  lancamentos: LancamentosState;
+};
+
+const PERIODS = [7, 30, 90];
 
 function App() {
   const [period, setPeriod] = useState(30);
+  const lancamentos = useLancamentos();
   const { pathname } = useLocation();
-  const showFilter = PAGES.some(
-    (page) => page.hasFilter && matchPath(page.path, pathname),
-  );
+  // navegando para uma página cujo arquivo ainda está sendo baixado
+  const navegando = useNavigation().state !== "idle";
+  const page =
+    PAGES.find((p) => matchPath({ path: p.path, end: true }, pathname)) ?? PAGES[0];
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh" }}>
-      <Sidebar />
-      <div style={{ flex: 1 }}>
-        <PageHeader>
-          {showFilter && (
-            <select
-              value={period}
-              onChange={(e) => setPeriod(Number(e.target.value))}
+    <div className="flex min-h-svh">
+      <AppSidebar />
+      <div className="relative flex min-w-0 flex-1 flex-col">
+        {navegando && (
+          <div
+            role="progressbar"
+            aria-label="Carregando página"
+            className="absolute inset-x-0 top-0 z-10 h-0.5 overflow-hidden bg-primary/10"
+          >
+            <div className="h-full w-1/3 animate-[carregando_1s_ease-in-out_infinite] bg-primary" />
+          </div>
+        )}
+        <PageHeader title={page.label} description={page.description} icon={page.icon}>
+          {page.hasFilter && (
+            <Select
+              value={String(period)}
+              onValueChange={(value) => setPeriod(Number(value))}
             >
-              <option value={7}>Últimos 7 dias</option>
-              <option value={30}>Últimos 30 dias</option>
-              <option value={90}>Últimos 90 dias</option>
-            </select>
+              <SelectTrigger className="w-44" aria-label="Período">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent align="end">
+                {PERIODS.map((days) => (
+                  <SelectItem key={days} value={String(days)}>
+                    Últimos {days} dias
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           )}
         </PageHeader>
-        <main style={{ flex: 1, padding: "24px" }}>
-          <CardsResumo income={15600} expense={9000} />
-          <Tablist>
-            {PAGES.map((page) => (
-              <TablistButton key={page.path} title={page.tabLabel} to={page.path} />
-            ))}
-          </Tablist>
-          <Outlet context={{ period } satisfies LayoutContext} />
+        <main className="flex-1 p-6">
+          <Outlet context={{ period, lancamentos } satisfies LayoutContext} />
         </main>
       </div>
     </div>

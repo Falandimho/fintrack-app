@@ -23,9 +23,9 @@ public class DespesaController {
         return ResponseEntity.status(HttpStatus.CREATED).body(despesaService.cadastroDespesa(despesaInput));
     }
 
-    @GetMapping("/{emailUsuario}")
-    public ResponseEntity<List<DespesaOutput>> listarDespesas(@PathVariable String emailUsuario) {
-        return ResponseEntity.ok().body(despesaService.getDespesas(emailUsuario));
+    @GetMapping
+    public ResponseEntity<List<DespesaOutput>> listarDespesas() {
+        return ResponseEntity.ok().body(despesaService.getDespesas());
     }
 
     @PutMapping
@@ -35,7 +35,8 @@ public class DespesaController {
     }
 
     @DeleteMapping("/{id}")
-    public void removerDespesa(@PathVariable Long id) {
+    public ResponseEntity<Void> removerDespesa(@PathVariable Long id) {
         despesaService.deletarDespesa(id);
+        return ResponseEntity.noContent().build();
     }
 }
