@@ -17,7 +17,8 @@ O repositório reúne as duas partes do projeto:
 
 ## ✨ Funcionalidades
 
-- **Conta e login**: cadastro com nome, e-mail e senha; todo o site exige login. A sessão dura 12 horas e termina sozinha quando expira, com aviso na tela de login.
+- **Boas-vindas**: quem chega sem estar logado vê uma apresentação rápida do app, um carrossel com frases curtas e ilustrações sobre registrar lançamentos, entender os gráficos, organizar categorias e simular gastos. O carrossel passa sozinho (com botão de pausa, e parado para quem usa "reduzir movimento") e o botão **Vamos começar** leva ao login. Links diretos para outras páginas vão direto ao login.
+- **Conta e login**: cadastro com nome, e-mail e senha; o painel inteiro exige login. A sessão dura 12 horas e termina sozinha quando expira, com aviso na tela de login.
 - **Visão geral**: cards com saldo, total de receitas e total de despesas do período. Gráficos de receitas e despesas lado a lado, com filtro por **dia, mês ou ano**, e gráfico de despesas por categoria.
 - **Lançamentos**: lista de receitas e despesas com busca, filtro por tipo e exclusão.
 - **Novo lançamento**: formulário para registrar uma receita ou despesa, com validação dos campos.
@@ -62,7 +63,7 @@ Navegador ──► nginx (:3000) ──/api/──► Spring Boot (:8080) ─�
 │       └── seguranca/        # limite de tentativas
 └── fintrack-frontend/
     └── src/
-        ├── Pages/            # Início, Lançamentos, Novo lançamento, Categorias, Conta, Login/Cadastro
+        ├── Pages/            # Boas-vindas, Início, Lançamentos, Novo lançamento, Categorias, Conta, Login/Cadastro
         ├── components/       # componentes da aplicação e ui/ (design system)
         ├── hooks/            # dados e sessão
         └── lib/              # cliente da API, sessão, formatação, agregações dos gráficos
