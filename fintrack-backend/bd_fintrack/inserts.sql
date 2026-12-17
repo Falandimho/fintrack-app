@@ -9,8 +9,7 @@ select * from fintrack.tbl_despesa;
 select * from fintrack.tbl_receita;
 select * from fintrack.tbl_usuario;
 
-#insert usuario
-insert into tbl_usuario(email, nome, saldo_atual, senha) values ("anthon@gmail.com", "Anhotny", 0.00, "Anthony");
+# Usuários: crie pela tela de cadastro ou por POST /auth/cadastro (a senha é guardada com BCrypt)
 
 #insert categorias padrão receita
 INSERT INTO TBL_CATEGORIA (NOME, DEFAULT_CATEGORY, TIPO) VALUES ("Salário", 1, "RECEITA");
