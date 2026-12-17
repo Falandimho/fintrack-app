@@ -56,7 +56,7 @@ export function Simulador() {
   }
 
   return (
-    <div className="grid max-w-5xl items-start gap-6 lg:grid-cols-2">
+    <div className="grid max-w-5xl grid-cols-1 items-start gap-6 lg:grid-cols-2">
       <Card>
         <CardHeader>
           <CardTitle>Quanto você quer gastar?</CardTitle>

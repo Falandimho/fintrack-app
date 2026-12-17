@@ -116,6 +116,48 @@ export function Lancamentos() {
     }
   };
 
+  const totaisRodape = (
+    <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-normal text-muted-foreground">
+      <span>
+        Receitas{" "}
+        <span className="font-medium text-income tabular-nums">
+          {formatBRL(totalReceitas)}
+        </span>
+      </span>
+      <span>
+        Despesas{" "}
+        <span className="font-medium text-expense tabular-nums">
+          {formatBRL(totalDespesas)}
+        </span>
+      </span>
+    </div>
+  );
+  const saldoRodape = (
+    <TableCell
+      className={cn(
+        "pr-3 text-right tabular-nums sm:pr-2",
+        saldo < 0 ? "text-expense" : "text-income",
+      )}
+    >
+      {formatBRL(saldo)}
+    </TableCell>
+  );
+
+  const botaoExcluir = (l: Lancamento) => (
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      className="text-muted-foreground hover:text-destructive"
+      aria-label={`Excluir ${l.titulo}`}
+      onClick={() => {
+        setErroExclusao("");
+        setParaExcluir(l);
+      }}
+    >
+      <Trash2 />
+    </Button>
+  );
+
   const descricao =
     status === "ready"
       ? `${doPeriodo.length} ${doPeriodo.length === 1 ? "lançamento" : "lançamentos"} nos últimos ${period} dias`
@@ -128,9 +170,9 @@ export function Lancamentos() {
         <CardDescription>{descricao}</CardDescription>
         <CardAction>
           <Button asChild size="sm">
-            <Link to="/novo-lancamento">
+            <Link to="/novo-lancamento" aria-label="Novo lançamento">
               <CirclePlus />
-              Novo lançamento
+              <span className="hidden sm:inline">Novo lançamento</span>
             </Link>
           </Button>
         </CardAction>
@@ -227,11 +269,12 @@ export function Lancamentos() {
                 <Table>
                   <TableHeader>
                     <TableRow className="hover:bg-transparent">
-                      <TableHead className="w-28 pl-4">Data</TableHead>
-                      <TableHead>Título</TableHead>
-                      <TableHead>Categoria</TableHead>
-                      <TableHead className="text-right">Valor</TableHead>
-                      <TableHead className="w-12 pr-4">
+                      {/* no celular, data e categoria vão para baixo do título */}
+                      <TableHead className="hidden w-28 pl-4 sm:table-cell">Data</TableHead>
+                      <TableHead className="pl-3 sm:pl-2">Título</TableHead>
+                      <TableHead className="hidden sm:table-cell">Categoria</TableHead>
+                      <TableHead className="pr-3 text-right sm:pr-2">Valor</TableHead>
+                      <TableHead className="hidden w-12 pr-4 sm:table-cell">
                         <span className="sr-only">Ações</span>
                       </TableHead>
                     </TableRow>
@@ -239,75 +282,64 @@ export function Lancamentos() {
                   <TableBody>
                     {visiveis.map((l) => (
                       <TableRow key={chaveLancamento(l)}>
-                        <TableCell className="pl-4 text-muted-foreground tabular-nums">
+                        <TableCell className="hidden pl-4 text-muted-foreground tabular-nums sm:table-cell">
                           {formatDateBR(l.data)}
                         </TableCell>
-                        <TableCell className="max-w-80 whitespace-normal">
-                          <div className="font-medium">{l.titulo}</div>
+                        <TableCell className="max-w-80 pl-3 whitespace-normal sm:pl-2">
+                          <div className="font-medium break-words">{l.titulo}</div>
                           {l.descricao && (
-                            <div className="truncate text-xs text-muted-foreground">
+                            <div className="line-clamp-2 text-xs break-words text-muted-foreground sm:line-clamp-none sm:truncate">
                               {l.descricao}
                             </div>
                           )}
+                          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 sm:hidden">
+                            <span className="text-xs text-muted-foreground tabular-nums">
+                              {formatDateBR(l.data)}
+                            </span>
+                            <Badge
+                              variant={l.tipo === "RECEITA" ? "income" : "expense"}
+                              className="max-w-full whitespace-normal break-words"
+                            >
+                              {l.categoria}
+                            </Badge>
+                          </div>
                         </TableCell>
-                        <TableCell>
+                        <TableCell className="hidden sm:table-cell">
                           <Badge variant={l.tipo === "RECEITA" ? "income" : "expense"}>
                             {l.categoria}
                           </Badge>
                         </TableCell>
                         <TableCell
                           className={cn(
-                            "text-right font-medium tabular-nums",
+                            "pr-3 text-right align-top font-medium tabular-nums sm:pr-2 sm:align-middle",
                             l.tipo === "RECEITA" ? "text-income" : "text-expense",
                           )}
                         >
                           {l.tipo === "RECEITA" ? "+ " : "− "}
                           {formatBRL(l.valor)}
+                          {/* no celular o botão fica sob o valor, sem coluna própria */}
+                          <div className="-mr-1.5 mt-1 flex justify-end sm:hidden">
+                            {botaoExcluir(l)}
+                          </div>
                         </TableCell>
-                        <TableCell className="pr-4">
-                          <Button
-                            variant="ghost"
-                            size="icon-sm"
-                            className="text-muted-foreground hover:text-destructive"
-                            aria-label={`Excluir ${l.titulo}`}
-                            onClick={() => {
-                              setErroExclusao("");
-                              setParaExcluir(l);
-                            }}
-                          >
-                            <Trash2 />
-                          </Button>
+                        <TableCell className="hidden pr-4 sm:table-cell">
+                          {botaoExcluir(l)}
                         </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
                   <TableFooter>
-                    <TableRow className="hover:bg-transparent">
+                    {/* uma linha por largura: o número de colunas muda no celular */}
+                    <TableRow className="hidden hover:bg-transparent sm:table-row">
                       <TableCell colSpan={3} className="pl-4">
-                        <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-normal text-muted-foreground">
-                          <span>
-                            Receitas{" "}
-                            <span className="font-medium text-income tabular-nums">
-                              {formatBRL(totalReceitas)}
-                            </span>
-                          </span>
-                          <span>
-                            Despesas{" "}
-                            <span className="font-medium text-expense tabular-nums">
-                              {formatBRL(totalDespesas)}
-                            </span>
-                          </span>
-                        </div>
+                        {totaisRodape}
                       </TableCell>
-                      <TableCell
-                        className={cn(
-                          "text-right tabular-nums",
-                          saldo < 0 ? "text-expense" : "text-income",
-                        )}
-                      >
-                        {formatBRL(saldo)}
-                      </TableCell>
+                      {saldoRodape}
                       <TableCell className="pr-4" />
+                    </TableRow>
+                    <TableRow className="hover:bg-transparent sm:hidden">
+                      <TableCell className="pl-3 whitespace-normal">{totaisRodape}</TableCell>
+                      {saldoRodape}
                     </TableRow>
                   </TableFooter>
                 </Table>
@@ -362,7 +394,7 @@ function TabelaCarregando() {
     <div className="flex flex-col gap-3" aria-busy="true" aria-label="Carregando lançamentos">
       <div className="flex justify-between gap-3">
         <Skeleton className="h-9 w-full max-w-xs" />
-        <Skeleton className="h-9 w-64" />
+        <Skeleton className="hidden h-9 w-64 sm:block" />
       </div>
       <div className="flex flex-col gap-1 rounded-lg border p-2">
         {Array.from({ length: 5 }, (_, i) => (

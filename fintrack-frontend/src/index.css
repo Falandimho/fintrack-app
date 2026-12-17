@@ -13,7 +13,7 @@
 :root {
   --radius: 0.625rem;
   /* altura comum ao cabeçalho da página e ao topo da sidebar (bordas alinhadas) */
-  --header-height: 5rem;
+  --header-height: 4rem;
 
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
@@ -53,6 +53,13 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+/* cabeçalho mais alto só quando há espaço (sidebar fixa ao lado) */
+@media (width >= 48rem) {
+  :root {
+    --header-height: 5rem;
+  }
 }
 
 @theme inline {

@@ -138,7 +138,7 @@ export function Categorias() {
         )}
 
         {status !== "error" && (
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {TIPOS.map(({ tipo, titulo, icon: Icon }) => {
               const doTipo = categorias.filter((c) => c.tipo === tipo).sort(ordenar);
               const receita = tipo === "RECEITA";
@@ -230,12 +230,15 @@ function LinhaCategoria({
 }) {
   return (
     <li className="flex min-h-11 items-center gap-3 px-4 py-1.5 text-sm transition-colors hover:bg-muted/50">
-      <span className="min-w-0 flex-1 truncate">{categoria.nome}</span>
-      {uso > 0 && (
-        <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
-          {plural(uso, "lançamento", "lançamentos")}
-        </span>
-      )}
+      {/* no celular o uso fica sob o nome, para o nome não ser cortado */}
+      <div className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center sm:gap-3">
+        <span className="min-w-0 truncate sm:flex-1">{categoria.nome}</span>
+        {uso > 0 && (
+          <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+            {plural(uso, "lançamento", "lançamentos")}
+          </span>
+        )}
+      </div>
       {categoria.defaultCategory ? (
         <Badge variant="outline" className="text-muted-foreground" title="Categorias padrão não podem ser alteradas">
           <Lock />

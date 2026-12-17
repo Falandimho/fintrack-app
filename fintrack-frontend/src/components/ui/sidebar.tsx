@@ -1,13 +1,14 @@
 import * as React from "react";
-import { Slot } from "radix-ui";
+import { Dialog as DialogPrimitive, Slot } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
 /*
  * Sidebar no padrão de API do shadcn/ui (Sidebar, SidebarHeader,
- * SidebarGroup, SidebarMenu...), em versão enxuta: fixa, sem modo
- * colapsável nem provider.
+ * SidebarGroup, SidebarMenu...), em versão enxuta: sem modo colapsável
+ * nem provider. Em telas largas fica fixa ao lado do conteúdo (Sidebar);
+ * no celular abre como gaveta sobre a página (SidebarSheet).
  */
 
 function Sidebar({ className, ...props }: React.ComponentProps<"aside">) {
@@ -22,6 +23,46 @@ function Sidebar({ className, ...props }: React.ComponentProps<"aside">) {
     />
   );
 }
+
+/* Gaveta lateral para telas pequenas: foco preso, Esc e clique fora fecham. */
+function SidebarSheet({
+  open,
+  onOpenChange,
+  title,
+  className,
+  children,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  /** nome acessível da gaveta (não aparece na tela) */
+  title: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
+      <DialogPrimitive.Portal>
+        <DialogPrimitive.Overlay
+          data-slot="sidebar-sheet-overlay"
+          className="fixed inset-0 z-50 bg-black/60 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0"
+        />
+        <DialogPrimitive.Content
+          data-slot="sidebar-sheet"
+          aria-describedby={undefined}
+          className={cn(
+            "fixed inset-y-0 left-0 z-50 flex w-72 max-w-[calc(100%-3rem)] flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground shadow-lg outline-none data-[state=closed]:animate-out data-[state=closed]:duration-200 data-[state=closed]:slide-out-to-left data-[state=open]:animate-in data-[state=open]:duration-300 data-[state=open]:slide-in-from-left",
+            className,
+          )}
+        >
+          <DialogPrimitive.Title className="sr-only">{title}</DialogPrimitive.Title>
+          {children}
+        </DialogPrimitive.Content>
+      </DialogPrimitive.Portal>
+    </DialogPrimitive.Root>
+  );
+}
+
+const SidebarSheetClose = DialogPrimitive.Close;
 
 function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -169,5 +210,7 @@ export {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarSheet,
+  SidebarSheetClose,
   sidebarMenuButtonVariants,
 };

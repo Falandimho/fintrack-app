@@ -24,6 +24,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { ChartContainer, ChartTooltipFrame } from "@/components/ui/chart.tsx";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group.tsx";
+import { useMediaQuery } from "@/hooks/use-media-query.ts";
 import {
   Empty,
   EmptyContent,
@@ -221,7 +222,7 @@ export function Inicio() {
                 ))}
               </ToggleGroup>
             </div>
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               {graficoNoTempo("RECEITA", receitas)}
               {graficoNoTempo("DESPESA", despesas)}
             </div>
@@ -372,6 +373,8 @@ function TabelaPorData({
 /* ---------- Despesas por categoria: barras ranqueadas ---------- */
 
 function GraficoPorCategoria({ fatias }: { fatias: FatiaCategoria[] }) {
+  // no celular, rótulos mais curtos deixam espaço para as barras
+  const largo = useMediaQuery("(min-width: 40rem)");
   return (
     <ChartContainer
       className="h-full"
@@ -381,7 +384,7 @@ function GraficoPorCategoria({ fatias }: { fatias: FatiaCategoria[] }) {
       <BarChart
         data={fatias}
         layout="vertical"
-        margin={{ top: 0, right: 88, bottom: 0, left: 0 }}
+        margin={{ top: 0, right: largo ? 88 : 80, bottom: 0, left: 0 }}
         barCategoryGap={8}
       >
         <XAxis type="number" hide domain={[0, "dataMax"]} />
@@ -390,8 +393,8 @@ function GraficoPorCategoria({ fatias }: { fatias: FatiaCategoria[] }) {
           dataKey="categoria"
           tickLine={false}
           axisLine={false}
-          width={136}
-          tick={<RotuloCategoria />}
+          width={largo ? 136 : 92}
+          tick={<RotuloCategoria maximo={largo ? 20 : 12} />}
         />
         <Tooltip
           cursor
@@ -435,13 +438,16 @@ function RotuloCategoria({
   x,
   y,
   payload,
+  maximo,
 }: {
   x?: number;
   y?: number;
   payload?: { value: string };
+  /** caracteres antes de encurtar */
+  maximo: number;
 }) {
   const nome = payload?.value ?? "";
-  const curto = nome.length > 20 ? `${nome.slice(0, 19)}…` : nome;
+  const curto = nome.length > maximo ? `${nome.slice(0, maximo - 1)}…` : nome;
   return (
     <text
       x={x}

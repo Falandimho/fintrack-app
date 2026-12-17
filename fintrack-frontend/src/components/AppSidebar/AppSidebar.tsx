@@ -1,5 +1,6 @@
+import type { MouseEvent } from "react";
 import { NavLink } from "react-router";
-import { LogOut } from "lucide-react";
+import { LogOut, X } from "lucide-react";
 
 import { PAGES } from "@/pages.ts";
 import { Logo } from "@/components/Logo/Logo.tsx";
@@ -17,23 +18,68 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarSheet,
+  SidebarSheetClose,
 } from "@/components/ui/sidebar.tsx";
 
-export function AppSidebar() {
+interface AppSidebarProps {
+  /** gaveta aberta (só existe em telas pequenas) */
+  mobileOpen: boolean;
+  onMobileOpenChange: (open: boolean) => void;
+}
+
+export function AppSidebar({ mobileOpen, onMobileOpenChange }: AppSidebarProps) {
+  // escolher uma página na gaveta fecha a gaveta
+  const fecharAoNavegar = (e: MouseEvent) => {
+    if ((e.target as HTMLElement).closest("a")) onMobileOpenChange(false);
+  };
+
+  return (
+    <>
+      <Sidebar className="hidden md:flex">
+        <ConteudoSidebar />
+      </Sidebar>
+      <SidebarSheet
+        open={mobileOpen}
+        onOpenChange={onMobileOpenChange}
+        title="Menu de navegação"
+        className="md:hidden"
+      >
+        <div className="contents" onClick={fecharAoNavegar}>
+          <ConteudoSidebar gaveta />
+        </div>
+      </SidebarSheet>
+    </>
+  );
+}
+
+function ConteudoSidebar({ gaveta = false }: { gaveta?: boolean }) {
   const usuario = useSessao()?.usuario;
   const inicial = usuario?.nome.trim().charAt(0).toUpperCase() || "?";
 
   return (
-    <Sidebar>
+    <>
       <SidebarHeader className="h-(--header-height) shrink-0 justify-center border-b border-sidebar-border">
         <div className="flex items-center gap-2.5 p-2">
           <Logo />
-          <div className="grid leading-tight">
+          <div className="grid flex-1 leading-tight">
             <span className="font-display text-sm font-bold">FinTrack</span>
             <span className="text-xs text-muted-foreground">
               Painel Pessoal
             </span>
           </div>
+          {gaveta && (
+            <SidebarSheetClose asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-9 shrink-0 text-muted-foreground"
+                aria-label="Fechar menu"
+              >
+                <X />
+              </Button>
+            </SidebarSheetClose>
+          )}
         </div>
       </SidebarHeader>
 
@@ -45,7 +91,10 @@ export function AppSidebar() {
               {PAGES.filter((p) => p.inNav).map(
                 ({ path, label, icon: Icon }) => (
                   <SidebarMenuItem key={path}>
-                    <SidebarMenuButton asChild>
+                    <SidebarMenuButton
+                      asChild
+                      size={gaveta ? "lg" : "default"}
+                    >
                       <NavLink to={path} end={path === "/"}>
                         <Icon />
                         <span>{label}</span>
@@ -59,7 +108,7 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="border-t border-sidebar-border">
+      <SidebarFooter className="border-t border-sidebar-border pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         <div className="flex items-center gap-1">
           <NavLink
             to="/conta"
@@ -84,7 +133,7 @@ export function AppSidebar() {
           <Button
             variant="ghost"
             size="icon"
-            className="size-8 shrink-0 text-muted-foreground"
+            className={`${gaveta ? "size-10" : "size-8"} shrink-0 text-muted-foreground`}
             onClick={() => encerrarSessao()}
             aria-label="Sair da conta"
             title="Sair"
@@ -93,6 +142,6 @@ export function AppSidebar() {
           </Button>
         </div>
       </SidebarFooter>
-    </Sidebar>
+    </>
   );
 }
