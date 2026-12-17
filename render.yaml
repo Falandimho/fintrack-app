@@ -1,5 +1,5 @@
 # Deploy no Render (Blueprint): API Spring Boot em Docker + front React como site estático.
-# O banco MySQL fica fora do Render (ex.: Aiven); as variáveis SPRING_DATASOURCE_*
+# O banco MySQL fica fora do Render (TiDB Cloud Starter, compatível com MySQL); as variáveis SPRING_DATASOURCE_*
 # são preenchidas no painel do Render na hora de criar o Blueprint.
 services:
   - type: web
