@@ -29,7 +29,7 @@ export function AppSidebar() {
         <div className="flex items-center gap-2.5 p-2">
           <Logo />
           <div className="grid leading-tight">
-            <span className="font-display text-sm font-bold">Finanças</span>
+            <span className="font-display text-sm font-bold">FinTrack</span>
             <span className="text-xs text-muted-foreground">
               Painel Pessoal
             </span>
