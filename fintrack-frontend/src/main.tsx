@@ -9,11 +9,20 @@ import {
   RotaProtegida,
   RotaPublica,
 } from "./components/RotaProtegida/RotaProtegida.tsx";
-// telas de entrada vão no pacote principal: são a primeira tela de quem não está logado
+// telas de entrada (boas-vindas, login, cadastro) vão no pacote principal: são a primeira tela de quem não está logado
 import { Login } from "./Pages/Auth/Login.tsx";
 import { Cadastro } from "./Pages/Auth/Cadastro.tsx";
+import { BoasVindas } from "./Pages/BoasVindas/BoasVindas.tsx";
 
 const router = createBrowserRouter([
+  {
+    path: "/bem-vindo",
+    element: (
+      <RotaPublica>
+        <BoasVindas />
+      </RotaPublica>
+    ),
+  },
   {
     path: "/login",
     element: (

@@ -2,12 +2,17 @@ import type { ReactNode } from "react";
 import { Navigate, useLocation } from "react-router";
 
 import { useSessao } from "@/hooks/use-sessao.ts";
+import { sessaoExpirou } from "@/lib/sessao.ts";
 
 interface Destino {
   de?: string;
 }
 
-/** Só renderiza com usuário logado; senão manda para o login, lembrando a página pedida. */
+/**
+ * Só renderiza com usuário logado. Sem sessão, quem abre a página inicial vê
+ * as boas-vindas; quem pediu outra página (ou teve a sessão expirada) vai
+ * direto ao login, que lembra a página pedida.
+ */
 export function RotaProtegida({
   children,
 }: {
@@ -17,6 +22,9 @@ export function RotaProtegida({
   const { pathname, search } = useLocation();
 
   if (!sessao) {
+    if (pathname === "/" && !search && !sessaoExpirou()) {
+      return <Navigate to="/bem-vindo" replace />;
+    }
     return (
       <Navigate
         to="/login"
