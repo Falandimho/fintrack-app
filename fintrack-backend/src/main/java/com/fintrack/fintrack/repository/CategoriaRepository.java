@@ -11,6 +11,8 @@ import java.util.List;
 public interface CategoriaRepository extends JpaRepository<Categoria, Long> {
     List<Categoria> findAllByDefaultCategoryTrueOrUsuario_Id(Long idUsuario);
 
+    List<Categoria> findAllByDefaultCategoryTrue();
+
     /**
      * Existe outra categoria com esse nome e tipo entre as que o usuário vê
      * (padrão + dele)? {@code ignorarId} exclui a própria categoria numa edição;

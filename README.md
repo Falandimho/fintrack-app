@@ -21,7 +21,7 @@ O repositório reúne as duas partes do projeto:
 - **Visão geral**: cards com saldo, total de receitas e total de despesas do período. Gráficos de receitas e despesas lado a lado, com filtro por **dia, mês ou ano**, e gráfico de despesas por categoria.
 - **Lançamentos**: lista de receitas e despesas com busca, filtro por tipo e exclusão.
 - **Novo lançamento**: formulário para registrar uma receita ou despesa, com validação dos campos.
-- **Categorias**: 21 categorias padrão e categorias próprias de cada usuário, separadas por tipo (receita ou despesa).
+- **Categorias**: 20 categorias padrão (criadas automaticamente ao iniciar o backend) e categorias próprias de cada usuário, separadas por tipo (receita ou despesa).
 - **Minha conta**: dados da conta e troca de senha. Trocar a senha encerra as outras sessões abertas.
 
 ## 🔐 Segurança
