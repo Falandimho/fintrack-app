@@ -21,9 +21,11 @@ services:
         sync: false
       - key: SPRING_JPA_SHOW_SQL
         value: "false"
-      # o plano free tem 512 MB de RAM
+      # o plano free tem 512 MB de RAM e 0,1 CPU: heap e metaspace limitados para
+      # o processo caber na memória, e JIT só no nível C1 para a inicialização não
+      # travar disputando a CPU (com MaxRAMPercentage=75 o deploy chegou a dar timeout)
       - key: JAVA_TOOL_OPTIONS
-        value: "-XX:MaxRAMPercentage=75 -XX:+UseSerialGC"
+        value: "-Xmx256m -Xss512k -XX:MaxMetaspaceSize=160m -XX:ReservedCodeCacheSize=48m -XX:TieredStopAtLevel=1 -XX:+UseSerialGC -XX:+ExitOnOutOfMemoryError"
 
   - type: web
     name: fintrack-anthony
