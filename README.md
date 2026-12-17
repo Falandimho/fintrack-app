@@ -2,6 +2,10 @@
 
 Aplicação web de **controle financeiro pessoal**. Cada pessoa cria a sua conta, registra receitas e despesas, organiza tudo em categorias e acompanha a evolução do dinheiro em gráficos.
 
+🔗 **Demo:** https://fintrack-anthony.onrender.com (crie uma conta para testar)
+
+> Hospedado no plano gratuito do Render: depois de um tempo sem uso, a API "dorme" e o primeiro acesso pode levar até 3 minutos. Depois disso fica rápido. O banco é MySQL no TiDB Cloud.
+
 O repositório reúne as duas partes do projeto:
 
 | Pasta | O que é | Tecnologias |
