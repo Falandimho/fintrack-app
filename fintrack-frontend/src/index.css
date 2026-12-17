@@ -138,4 +138,25 @@
   h3 {
     @apply font-display;
   }
+
+  /*
+   * Safari do iOS: campos de data/hora têm largura mínima própria e ignoram
+   * width: 100% (passam do card), além de centralizar o texto e crescer na
+   * altura. Sem a aparência nativa eles seguem o tamanho do Input; tocar
+   * continua abrindo o seletor do sistema. Só no iOS (-webkit-touch-callout).
+   */
+  @supports (-webkit-touch-callout: none) {
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"],
+    input[type="month"] {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input::-webkit-date-and-time-value {
+      text-align: left;
+      margin: 0;
+    }
+  }
 }
