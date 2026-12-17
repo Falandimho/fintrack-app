@@ -1,4 +1,5 @@
 import {
+  Calculator,
   CirclePlus,
   LayoutDashboard,
   ListChecks,
@@ -56,6 +57,17 @@ export const PAGES = [
     lazy: async () => ({
       Component: (await import("@/Pages/NovoLancamento/NovoLancamento.tsx"))
         .NovoLancamento,
+    }),
+  },
+  {
+    path: "/simulador",
+    label: "Simular gasto",
+    description: "Veja quanto sobraria do seu saldo antes de gastar",
+    icon: Calculator,
+    hasFilter: false,
+    inNav: true,
+    lazy: async () => ({
+      Component: (await import("@/Pages/Simulador/Simulador.tsx")).Simulador,
     }),
   },
   {
