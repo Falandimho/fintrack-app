@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { PiggyBank } from "lucide-react";
 
+import { Logo } from "@/components/Logo/Logo.tsx";
 import {
   Card,
   CardContent,
@@ -26,9 +26,7 @@ export function AuthLayout({
     <main className="grid min-h-svh place-items-center bg-background px-4 py-10">
       <div className="flex w-full max-w-sm flex-col gap-6">
         <div className="flex items-center justify-center gap-2.5">
-          <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <PiggyBank className="size-5" />
-          </div>
+          <Logo className="size-9" />
           <div className="grid leading-tight">
             <span className="font-display text-base font-bold">Finanças</span>
             <span className="text-xs text-muted-foreground">
