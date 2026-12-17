@@ -28,7 +28,7 @@ export function AuthLayout({
         <div className="flex items-center justify-center gap-2.5">
           <Logo className="size-9" />
           <div className="grid leading-tight">
-            <span className="font-display text-base font-bold">Finanças</span>
+            <span className="font-display text-base font-bold">FinTrack</span>
             <span className="text-xs text-muted-foreground">
               Painel Pessoal
             </span>
