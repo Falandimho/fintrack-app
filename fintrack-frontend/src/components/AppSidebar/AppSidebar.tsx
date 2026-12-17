@@ -1,7 +1,8 @@
 import { NavLink } from "react-router";
-import { LogOut, PiggyBank } from "lucide-react";
+import { LogOut } from "lucide-react";
 
 import { PAGES } from "@/pages.ts";
+import { Logo } from "@/components/Logo/Logo.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { useSessao } from "@/hooks/use-sessao.ts";
 import { encerrarSessao } from "@/lib/sessao.ts";
@@ -26,9 +27,7 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarHeader className="h-(--header-height) shrink-0 justify-center border-b border-sidebar-border">
         <div className="flex items-center gap-2.5 p-2">
-          <div className="flex size-8 items-center justify-center rounded-lg bg-sidebar-accent">
-            <PiggyBank className="size-4" />
-          </div>
+          <Logo />
           <div className="grid leading-tight">
             <span className="font-display text-sm font-bold">Finanças</span>
             <span className="text-xs text-muted-foreground">
