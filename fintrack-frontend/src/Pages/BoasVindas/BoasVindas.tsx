@@ -107,7 +107,8 @@ export function BoasVindas() {
         </div>
         <Link
           to="/login"
-          className="inline-flex min-h-11 items-center rounded-lg px-4 text-[15px] font-semibold text-slate-300 transition-colors hover:bg-secondary hover:text-foreground"
+          // -mr-4 compensa o px-4: o texto termina na mesma linha do conteúdo abaixo
+          className="-mr-4 inline-flex min-h-11 items-center rounded-lg px-4 text-[15px] font-semibold text-slate-300 transition-colors hover:bg-secondary hover:text-foreground"
         >
           Já tenho conta
         </Link>
